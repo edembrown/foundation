@@ -1,0 +1,465 @@
+/* General Body and Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background-color: #f5f8ff; /* Subtly tinted blue-white */
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+}
+
+/* Monochromatic Blue & Rich Gold Color Palette */
+:root {
+    --primary-color: #002244; /* Deep Navy Blue for headings and main text */
+    --secondary-color: #1a4d8c; /* Muted Mid-Blue for links and icons */
+    --background-color: #f5f8ff; /* Very light, tinted blue-white */
+    --cta-color: #d4af37; /* Rich Gold for the Donate button */
+}
+
+.page-heading {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-weight: 900;
+}
+
+.section-heading {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    position: relative;
+    font-weight: 700;
+}
+
+.section-heading::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    margin: 10px auto 0;
+}
+
+/* Updated color for text that was previously gold */
+.text-accent {
+    color: var(--secondary-color) !important;
+}
+
+.bg-light-cream {
+    background-color: var(--background-color);
+}
+
+/* Header & Navigation */
+.header {
+    background-color: var(--primary-color);
+    transition: background-color 0.3s ease;
+    z-index: 1030;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-brand .logo {
+    height: 35px; /* Further reduced logo size for a thinner bar */
+    width: auto;
+}
+
+.navbar-nav .nav-link {
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    padding: 0.2rem 0.7rem; /* Made the navigation links even thinner */
+    margin: 0 0.5rem;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--cta-color);
+}
+
+/* Active menu item styling - now in gold as requested */
+.navbar-nav .nav-link.active {
+    color: var(--cta-color);
+    border-bottom: 2px solid var(--cta-color);
+    text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+    border-color: var(--cta-color);
+}
+
+.nav-link i {
+    transition: color 0.3s ease;
+    color: #fff; /* Icons are now white by default */
+}
+
+.nav-link:hover i,
+.nav-link.active i {
+    color: var(--cta-color); /* Icons now change to gold on hover/active */
+}
+
+/* Donate Button in Nav */
+.btn-donate {
+    /* Default state: gold background, deep blue writing */
+    background-color: var(--cta-color) !important;
+    color: var(--primary-color) !important;
+    border: 2px solid var(--cta-color);
+    font-weight: bold;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1.5rem;
+}
+
+.btn-donate:hover {
+    /* Hover state: same as default for consistency */
+    background-color: var(--cta-color) !important;
+    color: var(--primary-color) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Corrected active state for the Donate button */
+.btn-donate.active {
+    /* Active state: gold border, white writing */
+    background-color: transparent !important;
+    color: #fff !important;
+    border: 2px solid var(--cta-color);
+}
+/* New: Donate button icon styling based on state */
+.btn-donate i {
+    color: black !important;
+}
+
+.btn-donate.active i {
+    color: white !important;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    background: url('../assets/images/hero-placeholder.jpg') no-repeat center center/cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 34, 68, 0.7);
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-section p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Impact Progress Bar - REDESIGNED */
+.impact-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.impact-stat .icon-lg {
+    font-size: 3rem;
+    color: var(--cta-color);
+    margin-bottom: 0.5rem;
+    animation: bounceIn 1s ease-in-out;
+}
+
+.impact-stat .stat-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.impact-stat .stat-label {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* New: What We Do icon styling (reverted to original) */
+.what-we-do-icon {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+/* New: Impact section icon styling (blue circle, gold icon) */
+.impact-icon-circle {
+    background-color: var(--secondary-color);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.impact-icon-circle i {
+    color: var(--cta-color);
+    font-size: 2.5rem;
+    transition: color 0.3s ease;
+}
+
+/* New: Professional Progress bar styling for donations */
+.progress-container {
+    padding: 1rem;
+    border-top: 4px solid var(--secondary-color);
+    border-bottom: 4px solid var(--secondary-color);
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+.progress-bar-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+.progress {
+    height: 30px;
+    border-radius: 10px;
+    background-color: #e9ecef;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+.progress-bar {
+    background-color: var(--cta-color);
+    transition: width 0.6s ease;
+}
+
+
+/* CTA Section */
+.btn-cta {
+    background-color: var(--secondary-color);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-cta:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* Professional Card Styling - with opposite borders */
+.card {
+    background-color: #fff;
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border-radius: 0.5rem;
+}
+
+.card.h-100 {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.h-100:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+/* Special card styling for main content sections */
+.card-styled {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--secondary-color);
+    border-bottom: 4px solid var(--secondary-color);
+    border-left: none;
+    border-right: none;
+}
+
+/* Corner-only border styling for the homepage cards */
+.card-corner-border {
+    position: relative;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.card-corner-border::before,
+.card-corner-border::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border: 3px solid var(--secondary-color);
+    z-index: 1;
+}
+
+.card-corner-border::before {
+    top: -1px;
+    right: -1px;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    border-top-right-radius: 10px;
+}
+
+.card-corner-border::after {
+    bottom: -1px;
+    left: -1px;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-left-radius: 10px;
+}
+
+/* About Us Page */
+.team-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 4px solid var(--secondary-color);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 50%;
+}
+
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+}
+
+/* Projects Page */
+.project-card .card-img-top {
+    height: 250px;
+    object-fit: cover;
+}
+
+.stats-box {
+    border-left: 5px solid var(--secondary-color);
+    padding: 1.5rem;
+    border-radius: 5px;
+}
+
+/* Donate Page */
+.btn-check:checked + .btn-outline-primary {
+    background-color: var(--secondary-color);
+    color: #fff;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.25rem rgba(26, 77, 140, 0.5);
+}
+.btn-outline-primary {
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+.btn-outline-primary:hover {
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+.btn-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.btn-outline-primary i {
+    color: var(--cta-color);
+}
+
+/* Contact Page */
+.social-icon-link {
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+.social-icon-link:hover {
+    color: var(--secondary-color);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--secondary-color);
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+    /* New: Center the logo on small screens */
+    .navbar-brand {
+        margin: 0 auto;
+    }
+    .navbar-nav {
+        text-align: center;
+        margin-top: 1rem;
+    }
+    .btn-donate {
+        width: 100%;
+        margin-top: 1rem;
+    }
+    .btn-donate i {
+        /* Makes the icon white on the mobile nav button */
+        color: white !important;
+    }
+    /* New: Style the hamburger icon to be white */
+    .navbar-toggler {
+        border-color: transparent;
+        padding: 0;
+    }
+    .navbar-toggler i {
+        color: #fff;
+        font-size: 1.5rem;
+    }
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    .hero-section p {
+        font-size: 1.2rem;
+    }
+    .section-heading {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-section {
+        height: 80vh;
+    }
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    .hero-section p {
+        font-size: 1rem;
+    }
+    .page-heading {
+        font-size: 2.5rem;
+    }
+    .btn-group {
+        flex-direction: column;
+    }
+    .btn-group .btn {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Animations */
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+
