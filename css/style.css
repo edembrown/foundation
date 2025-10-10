@@ -1,10 +1,27 @@
+/* --- Global Height Fix for Full Page Coverage and Sticky Footer (FIXED) --- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
 /* General Body and Typography */
 body {
     font-family: 'Poppins', sans-serif;
     color: #333;
     background-color: #f5f8ff; /* Subtly tinted blue-white */
     line-height: 1.6;
+    /* Added to fix footer truncation in mobile view */
+    display: flex; 
+    flex-direction: column;
+    min-height: 100vh;
 }
+
+/* Added to allow main content to grow and push the footer to the bottom */
+main {
+    flex: 1; 
+}
+
 
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Roboto', sans-serif;
@@ -41,6 +58,16 @@ h1, h2, h3, h4, h5, h6 {
     height: 4px;
     background-color: var(--secondary-color);
     margin: 10px auto 0;
+}
+
+/* Horizontal line styling for separation (ADDED) */
+.divider {
+    border: none;
+    height: 3px;
+    background-color: var(--primary-color);
+    margin: 3rem auto;
+    width: 100px;
+    opacity: 1;
 }
 
 /* Updated color for text that was previously gold */
@@ -384,6 +411,7 @@ h1, h2, h3, h4, h5, h6 {
 .footer {
     background-color: var(--primary-color);
     color: #fff;
+    width: 100%; /* Ensure full width coverage */
 }
 
 .social-icons a {
@@ -398,23 +426,56 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Responsive Design */
 @media (max-width: 991px) {
-    /* New: Center the logo on small screens */
+    /* --- MOBILE NAVIGATION FIXES (ADDED/UPDATED) --- */
+    .navbar-collapse.show {
+        /* Ensures the menu has the dark background and covers the full width when open */
+        background-color: var(--primary-color); 
+        position: absolute;
+        top: 55px; /* Aligns below the header */
+        left: 0;
+        right: 0;
+        padding: 1rem 0;
+        z-index: 1020;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+    
+    .navbar-nav {
+        text-align: left; /* Align links to the left in the overlay */
+        margin-top: 0;
+    }
+    
+    .navbar-nav .nav-item {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .navbar-nav .nav-link {
+        color: #fff !important; /* Ensure white text for visibility */
+        padding: 0.75rem 1rem;
+        margin: 0;
+        border-bottom: none; /* Remove desktop border */
+    }
+
+    .navbar-nav .nav-link.active {
+        color: var(--cta-color) !important;
+        border-bottom: none; /* Keep border removal */
+    }
+    
+    .btn-donate {
+        width: calc(100% - 2rem); /* Full width minus padding */
+        margin: 0.5rem 1rem 0.5rem 1rem; /* Spacing within the dark overlay */
+    }
+    
+    .btn-donate i {
+        color: white !important;
+    }
+    
+    /* Center the logo on small screens (Existing but slightly adjusted) */
     .navbar-brand {
         margin: 0 auto;
     }
-    .navbar-nav {
-        text-align: center;
-        margin-top: 1rem;
-    }
-    .btn-donate {
-        width: 100%;
-        margin-top: 1rem;
-    }
-    .btn-donate i {
-        /* Makes the icon white on the mobile nav button */
-        color: white !important;
-    }
-    /* New: Style the hamburger icon to be white */
+    
+    /* Style the hamburger icon to be white */
     .navbar-toggler {
         border-color: transparent;
         padding: 0;
@@ -461,5 +522,3 @@ h1, h2, h3, h4, h5, h6 {
     50% { transform: scale(1.1); opacity: 1; }
     100% { transform: scale(1); }
 }
-
-
